@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Encuesta Curiosa</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+    <!-- ===== BARRA SUPERIOR ===== -->
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="logo">
+                <span class="logo-icon">&#9670;</span>
+                <span class="logo-text">Encuesta Curiosa</span>
+            </div>
+            <nav class="topbar-nav">
+                <span id="stats-header" class="stats-badge">0 respuestas</span>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== CONTENEDOR PRINCIPAL ===== -->
+    <main class="container">
+
+        <!-- ===== PANTALLA 1: INICIO ===== -->
+        <section id="screen-start" class="screen active">
+            <div class="card card--hero">
+                <div class="hero-icon">&#128300;</div>
+                <h1>&#191;Qu&eacute; tan bien te conoces?</h1>
+                <p class="hero-sub">
+                    Responde dos preguntas r&aacute;pidas y descubre cu&aacute;nto coinciden tus gustos
+                    con los dem&aacute;s.
+                </p>
+                <form id="form-start" class="form-start" autocomplete="off">
+                    <div class="field">
+                        <label for="input-nombre">Tu nombre</label>
+                        <input
+                            type="text"
+                            id="input-nombre"
+                            placeholder="Ej: Carlos Paredes"
+                            required
+                        />
+                        <span class="field-error" id="error-nombre"></span>
+                    </div>
+                    <button type="submit" class="btn btn--primary btn--full">
+                        Comenzar encuesta
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- ===== PANTALLA 2: ENCUESTA ===== -->
+        <section id="screen-survey" class="screen">
+            <div class="card">
+                <div class="survey-header">
+                    <span class="survey-greeting" id="greeting-name"></span>
+                    <span class="survey-step">Paso 2 de 2</span>
+                </div>
+
+                <form id="form-survey" autocomplete="off">
+                    <!-- PREGUNTA 1 -->
+                    <div class="field">
+                        <label class="question-label">
+                            <span class="q-number">1</span>
+                            &iquest;Cu&aacute;l es tu comida favorita?
+                        </label>
+                        <div class="options-grid" id="options-comida">
+                            <label class="option-card">
+                                <input type="radio" name="comida" value="Pizza" />
+                                <span class="option-emoji">&#127829;</span>
+                                <span class="option-text">Pizza</span>
+                            </label>
+                            <label class="option-card">
+                                <input type="radio" name="comida" value="Pollo a la brasa" />
+                                <span class="option-emoji">&#127831;</span>
+                                <span class="option-text">Pollo a la brasa</span>
+                            </label>
+                            <label class="option-card">
+                                <input type="radio" name="comida" value="Hamburguesa" />
+                                <span class="option-emoji">&#127828;</span>
+                                <span class="option-text">Hamburguesa</span>
+                            </label>
+                            <label class="option-card">
+                                <input type="radio" name="comida" value="Ceviche" />
+                                <span class="option-emoji">&#127843;</span>
+                                <span class="option-text">Ceviche</span>
+                            </label>
+                            <label class="option-card">
+                                <input type="radio" name="comida" value="Otro" />
+                                <span class="option-emoji">&#127858;</span>
+                                <span class="option-text">Otro</span>
+                            </label>
+                        </div>
+                        <span class="field-error" id="error-comida"></span>
+                    </div>
+
+                    <!-- PREGUNTA 2 -->
+                    <div class="field">
+                        <label class="question-label">
+                            <span class="q-number">2</span>
+                            &iquest;Cu&aacute;l es tu actividad favorita en tu tiempo libre?
+                        </label>
+                        <div class="options-grid" id="options-actividad">
+                            <label class="option-card">
+                                <input type="radio" name="actividad" value="Ver películas" />
+                                <span class="option-emoji">&#127916;</span>
+                                <span class="option-text">Ver pel&iacute;culas</span>
+                            </label>
+                            <label class="option-card">
+                                <input type="radio" name="actividad" value="Escuchar música" />
+                                <span class="option-emoji">&#127925;</span>
+                                <span class="option-text">Escuchar m&uacute;sica</span>
+                            </label>
+                            <label class="option-card">
+                                <input type="radio" name="actividad" value="Hacer deporte" />
+                                <span class="option-emoji">&#127947;</span>
+                                <span class="option-text">Hacer deporte</span>
+                            </label>
+                            <label class="option-card">
+                                <input type="radio" name="actividad" value="Videojuegos" />
+                                <span class="option-emoji">&#127918;</span>
+                                <span class="option-text">Videojuegos</span>
+                            </label>
+                            <label class="option-card">
+                                <input type="radio" name="actividad" value="Leer" />
+                                <span class="option-emoji">&#128214;</span>
+                                <span class="option-text">Leer</span>
+                            </label>
+                            <label class="option-card">
+                                <input type="radio" name="actividad" value="Otro" />
+                                <span class="option-emoji">&#127912;</span>
+                                <span class="option-text">Otro</span>
+                            </label>
+                        </div>
+                        <span class="field-error" id="error-actividad"></span>
+                    </div>
+
+                    <div class="survey-actions">
+                        <button type="button" class="btn btn--outline" id="btn-back">
+                            Volver
+                        </button>
+                        <button type="submit" class="btn btn--primary">
+                            Enviar respuestas
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- ===== PANTALLA 3: ÉXITO ===== -->
+        <section id="screen-success" class="screen">
+            <div class="card card--success">
+                <div class="success-icon">&#10004;</div>
+                <h2>&iexcl;Respuestas enviadas!</h2>
+                <p id="success-message">Gracias por participar.</p>
+                <div class="success-actions">
+                    <button class="btn btn--primary" id="btn-new-survey">
+                        Nueva encuesta
+                    </button>
+                    <button class="btn btn--outline" id="btn-view-results">
+                        Ver resultados
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== PANTALLA 4: RESULTADOS ===== -->
+        <section id="screen-results" class="screen">
+            <div class="card card--results">
+                <div class="results-header">
+                    <h2>&#128202; Resultados de la encuesta</h2>
+                    <button class="btn btn--primary" id="btn-back-home">Nueva encuesta</button>
+                </div>
+
+                <!-- Estadísticas rápidas -->
+                <div class="stats-row" id="stats-row">
+                    <div class="stat-card">
+                        <span class="stat-value" id="stat-total">0</span>
+                        <span class="stat-label">Total respuestas</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value" id="stat-comida-mas">-</span>
+                        <span class="stat-label">Comida favorita</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-value" id="stat-actividad-mas">-</span>
+                        <span class="stat-label">Actividad favorita</span>
+                    </div>
+                </div>
+
+                <!-- Buscador -->
+                <div class="table-toolbar">
+                    <input
+                        type="text"
+                        id="search-input"
+                        class="search-input"
+                        placeholder="Buscar participante..."
+                    />
+                    <select id="page-size-select" class="page-size-select">
+                        <option value="5">5 por p&aacute;gina</option>
+                        <option value="10" selected>10 por p&aacute;gina</option>
+                        <option value="25">25 por p&aacute;gina</option>
+                        <option value="50">50 por p&aacute;gina</option>
+                    </select>
+                </div>
+
+                <!-- Tabla -->
+                <div class="table-wrapper">
+                    <table class="table" id="results-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Participante</th>
+                                <th>Comida favorita</th>
+                                <th>Actividad favorita</th>
+                                <th>Fecha de registro</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-body">
+                            <!-- Se llena con JS -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Paginación -->
+                <div class="pagination" id="pagination">
+                    <button class="btn-pag" id="prev-page" disabled>&laquo; Anterior</button>
+                    <span class="page-info" id="page-info">P&aacute;gina 1 de 1</span>
+                    <button class="btn-pag" id="next-page" disabled>Siguiente &raquo;</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===== TOAST / NOTIFICACIÓN ===== -->
+    <div id="toast" class="toast"></div>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
