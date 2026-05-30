@@ -5,7 +5,7 @@
 // ============================================================
 
 const CONFIG = {
-    supabaseUrl: 'https://TU_PROYECTO.supabase.co',
-    supabaseKey: 'tu-anon-key-de-supabase',
+    supabaseUrl: 'https://hysomjezzzzlbomabaha.supabase.co',
+    supabaseKey: 'AQUI_PEGA_LA_PUBLISHABLE_KEY_COMPLETA',
     tableName: 'respuestas_encuesta',
 };
